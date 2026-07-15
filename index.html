@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>注意力引力场 | 合力生态</title>
+<link rel="stylesheet" href="style.css">
+<meta name="description" content="合力生态C端注意力引力场 — 龙虾养成、幸运转盘、身份成就、共识辩论，让贡献注意力本身成为娱乐">
+<meta name="theme-color" content="#0a1628">
+</head>
+<body>
+
+<!-- ============ 顶部栏 ============ -->
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="https://xinyisui2023-byte.github.io/Heli-index/" style="display:flex;align-items:center;gap:10px;">
+      <svg class="topbar-logo" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c97e"/><stop offset="1" stop-color="#9a7b2f"/></linearGradient></defs>
+        <g stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round">
+          <line x1="30" y1="6" x2="30" y2="54"/><line x1="6" y1="30" x2="54" y2="30"/>
+          <line x1="13" y1="13" x2="47" y2="47"/><line x1="47" y1="13" x2="13" y2="47"/>
+        </g>
+        <circle cx="30" cy="30" r="10" fill="url(#lg)" opacity="0.2"/>
+        <circle cx="30" cy="30" r="6" fill="url(#lg)"/>
+      </svg>
+      <div>
+        <div class="topbar-title">注意力引力场</div>
+        <div class="topbar-sub">合力生态 · C端引擎</div>
+      </div>
+    </a>
+  </div>
+  <div class="topbar-points" id="pointsDisplay">
+    <span class="coin-icon">🪙</span>
+    <span id="pointsNum">3,260</span>
+  </div>
+</div>
+
+<!-- ============ Hero — 龙虾养成区 ============ -->
+<section class="pet-hero" id="petSection">
+  <span class="pet-tag">🦞 第3进化阶段 · 金甲龙虾</span>
+  <div class="pet-name" id="petName">小龙虾·金甲</div>
+  <div class="pet-level">Lv.7 · 注意力捕手</div>
+
+  <!-- 龙虾SVG -->
+  <div class="pet-display">
+    <div class="pet-mood-bubble" id="moodBubble">心情不错！</div>
+    <svg class="pet-svg" id="petSvg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- 身体 -->
+      <ellipse cx="100" cy="110" rx="50" ry="42" fill="#c9a84c" opacity="0.9"/>
+      <ellipse cx="100" cy="105" rx="44" ry="36" fill="#e2c97e" opacity="0.8"/>
+      <!-- 金甲纹理 -->
+      <path d="M70 95 Q100 85 130 95" stroke="#9a7b2f" stroke-width="2" fill="none" opacity="0.5"/>
+      <path d="M72 105 Q100 98 128 105" stroke="#9a7b2f" stroke-width="1.5" fill="none" opacity="0.4"/>
+      <!-- 大螯 左 -->
+      <ellipse cx="50" cy="120" rx="18" ry="14" fill="#c9a84c"/>
+      <ellipse cx="40" cy="118" rx="10" ry="8" fill="#e2c97e"/>
+      <!-- 大螯 右 -->
+      <ellipse cx="150" cy="120" rx="18" ry="14" fill="#c9a84c"/>
+      <ellipse cx="160" cy="118" rx="10" ry="8" fill="#e2c97e"/>
+      <!-- 触须 -->
+      <path d="M85 72 Q75 55 70 40" stroke="#c9a84c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M115 72 Q125 55 130 40" stroke="#c9a84c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="70" cy="38" r="3" fill="#e2c97e"/>
+      <circle cx="130" cy="38" r="3" fill="#e2c97e"/>
+      <!-- 眼睛 -->
+      <circle cx="85" cy="90" r="9" fill="#fff"/>
+      <circle cx="115" cy="90" r="9" fill="#fff"/>
+      <circle cx="87" cy="92" r="5" fill="#1a1f36" id="eyeL"/>
+      <circle cx="113" cy="92" r="5" fill="#1a1f36" id="eyeR"/>
+      <circle cx="89" cy="90" r="2" fill="#fff"/>
+      <circle cx="115" cy="90" r="2" fill="#fff"/>
+      <!-- 嘴巴 -->
+      <path d="M92 115 Q100 122 108 115" stroke="#9a7b2f" stroke-width="2.5" fill="none" stroke-linecap="round" id="petMouth"/>
+      <!-- 尾巴 -->
+      <path d="M100 152 Q90 165 80 158 Q90 160 100 155" fill="#c9a84c" opacity="0.8"/>
+      <path d="M100 152 Q110 165 120 158 Q110 160 100 155" fill="#c9a84c" opacity="0.8"/>
+      <!-- 金色光点 -->
+      <circle cx="100" cy="100" r="3" fill="#ffd700" opacity="0.6">
+        <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+  </div>
+
+  <!-- 状态条 -->
+  <div class="pet-stats">
+    <div class="stat-pill">
+      <span class="stat-icon">🍖</span>
+      <div class="stat-info">
+        <div class="stat-label">饱腹度</div>
+        <div class="stat-bar"><div class="stat-bar-fill hunger" id="barHunger" style="width:72%"></div></div>
+      </div>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-icon">😊</span>
+      <div class="stat-info">
+        <div class="stat-label">情绪值</div>
+        <div class="stat-bar"><div class="stat-bar-fill mood" id="barMood" style="width:85%"></div></div>
+      </div>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-icon">⭐</span>
+      <div class="stat-info">
+        <div class="stat-label">成长值</div>
+        <div class="stat-bar"><div class="stat-bar-fill growth" id="barGrowth" style="width:45%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 互动按钮 -->
+  <div class="pet-actions">
+    <button class="pet-btn primary" onclick="feedPet()">
+      <span class="btn-icon">🍖</span>
+      <span>喂食</span>
+      <span class="btn-cost">-10 🪙</span>
+    </button>
+    <button class="pet-btn" onclick="petPlay()">
+      <span class="btn-icon">🎾</span>
+      <span>玩耍</span>
+      <span class="btn-cost">+情绪</span>
+    </button>
+    <button class="pet-btn" onclick="watchContent()">
+      <span class="btn-icon">📺</span>
+      <span>看内容</span>
+      <span class="btn-cost">+15 🪙</span>
+    </button>
+    <button class="pet-btn" onclick="evolvePet()">
+      <span class="btn-icon">✨</span>
+      <span>进化</span>
+      <span class="btn-cost">需Lv.10</span>
+    </button>
+  </div>
+
+  <!-- 进化路径 -->
+  <div class="evo-track">
+    <div class="evo-node done">🥚</div>
+    <div class="evo-line done"></div>
+    <div class="evo-node done">🦐</div>
+    <div class="evo-line done"></div>
+    <div class="evo-node active">🦞</div>
+    <div class="evo-line"></div>
+    <div class="evo-node">🐉</div>
+    <div class="evo-line"></div>
+    <div class="evo-node">👑</div>
+  </div>
+</section>
+
+<!-- ============ 页面内容 ============ -->
+<div class="page-wrap">
+
+  <!-- ===== 幸运转盘 ===== -->
+  <div class="section" id="spinSection">
+    <div class="section-head">
+      <div class="section-title">🎰 每日幸运转盘</div>
+      <div class="section-more" id="spinCount">今日剩余 1 次</div>
+    </div>
+    <div class="spin-section animate-in">
+      <div class="spin-title">转一下，赢惊喜奖励</div>
+      <div class="spin-sub">每日免费 · 积分越多转得越多</div>
+      <div class="wheel-container">
+        <div class="wheel-pointer"></div>
+        <div class="wheel" id="wheel">
+          <svg viewBox="0 0 240 240" width="100%" height="100%">
+            <!-- 8 segments -->
+            <g transform="translate(120,120)">
+              <path d="M0,0 L0,-110 A110,110 0 0,1 77.78,-77.78 Z" fill="#1a3258"/>
+              <path d="M0,0 L77.78,-77.78 A110,110 0 0,1 110,0 Z" fill="#0d1d3a"/>
+              <path d="M0,0 L110,0 A110,110 0 0,1 77.78,77.78 Z" fill="#1a3258"/>
+              <path d="M0,0 L77.78,77.78 A110,110 0 0,1 0,110 Z" fill="#0d1d3a"/>
+              <path d="M0,0 L0,110 A110,110 0 0,1 -77.78,77.78 Z" fill="#1a3258"/>
+              <path d="M0,0 L-77.78,77.78 A110,110 0 0,1 -110,0 Z" fill="#0d1d3a"/>
+              <path d="M0,0 L-110,0 A110,110 0 0,1 -77.78,-77.78 Z" fill="#1a3258"/>
+              <path d="M0,0 L-77.78,-77.78 A110,110 0 0,1 0,-110 Z" fill="#0d1d3a"/>
+              <!-- Segment text -->
+              <text x="0" y="-75" text-anchor="middle" fill="#e2c97e" font-size="11" font-weight="700" transform="rotate(22.5)">+50🪙</text>
+              <text x="55" y="-55" text-anchor="middle" fill="#e2c97e" font-size="10" font-weight="700" transform="rotate(67.5)">算力券</text>
+              <text x="75" y="0" text-anchor="middle" fill="#e2c97e" font-size="11" font-weight="700" transform="rotate(112.5)">+20🪙</text>
+              <text x="55" y="55" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700" transform="rotate(157.5)">门票🎫</text>
+              <text x="0" y="75" text-anchor="middle" fill="#e2c97e" font-size="11" font-weight="700" transform="rotate(202.5)">+100🪙</text>
+              <text x="-55" y="55" text-anchor="middle" fill="#ec4899" font-size="10" font-weight="700" transform="rotate(247.5)">盲盒🎁</text>
+              <text x="-75" y="0" text-anchor="middle" fill="#e2c97e" font-size="11" font-weight="700" transform="rotate(292.5)">+30🪙</text>
+              <text x="-55" y="-55" text-anchor="middle" fill="#8b5cf6" font-size="10" font-weight="700" transform="rotate(337.5)">签名书</text>
+            </g>
+          </svg>
+        </div>
+        <div class="wheel-center" onclick="spinWheel()">🎯</div>
+      </div>
+      <button class="spin-btn" id="spinBtn" onclick="spinWheel()">立即转盘</button>
+      <div class="spin-info">中奖概率：积分40% · 算力券15% · 门票5% · 盲盒15% · 签名书5% · 谢谢参与20%</div>
+    </div>
+  </div>
+
+  <!-- ===== 盲盒兑换 ===== -->
+  <div class="section" id="blindboxSection">
+    <div class="section-head">
+      <div class="section-title">🎁 积分盲盒</div>
+      <div class="section-more">已收集 3/24</div>
+    </div>
+    <div class="blindbox-grid">
+      <div class="blindbox-card" onclick="openBlindbox('common', 50)">
+        <span class="blindbox-tag common">普通</span>
+        <div class="blindbox-icon">📦</div>
+        <div class="blindbox-name">基础盲盒</div>
+        <div class="blindbox-cost">🪙 50</div>
+      </div>
+      <div class="blindbox-card rarity-rare" onclick="openBlindbox('rare', 200)">
+        <span class="blindbox-tag rare">稀有</span>
+        <div class="blindbox-icon">🎀</div>
+        <div class="blindbox-name">稀有盲盒</div>
+        <div class="blindbox-cost">🪙 200</div>
+      </div>
+      <div class="blindbox-card rarity-legend" onclick="openBlindbox('legend', 500)">
+        <span class="blindbox-tag legend">传说</span>
+        <div class="blindbox-icon">💎</div>
+        <div class="blindbox-name">传说盲盒</div>
+        <div class="blindbox-cost">🪙 500</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding:12px;background:var(--bg-card);border-radius:var(--r-md);border:1px solid var(--border);font-size:12px;color:var(--text-secondary);">
+      <b style="color:var(--text-primary)">📦 已收集物品</b><br>
+      <span style="display:inline-block;margin-top:4px;">🏷️ 龙虾皮肤·星空蓝 · 🏷️ 《智造者》贴纸 · 🏷️ 算力体验券×3</span>
+    </div>
+  </div>
+
+  <!-- ===== 身份成就 ===== -->
+  <div class="section" id="identitySection">
+    <div class="section-head">
+      <div class="section-title">🏅 身份成就</div>
+      <div class="section-more">4/12 已解锁</div>
+    </div>
+
+    <!-- 等级进度 -->
+    <div class="level-bar-wrap animate-in">
+      <div class="level-bar-top">
+        <div class="level-current">
+          <div class="level-icon">7</div>
+          <div class="level-text">
+            <div class="level-num">Lv.7 注意力捕手</div>
+            <div class="level-name">距下一级还需 <span class="gold">540</span> 经验</div>
+          </div>
+        </div>
+        <div class="level-xp">
+          <span class="gold">1,460</span> / 2,000 XP
+        </div>
+      </div>
+      <div class="level-bar">
+        <div class="level-bar-fill" style="width:73%"></div>
+      </div>
+    </div>
+
+    <!-- 身份卡片 -->
+    <div class="identity-grid">
+      <div class="identity-card owned animate-in delay-1">
+        <span class="identity-status" style="color:var(--green-energy)">✓ 已获得</span>
+        <div class="identity-badge">🥇</div>
+        <div class="identity-name">早期关注者</div>
+        <div class="identity-desc">合力指数前100位注册用户，专属永久标识</div>
+      </div>
+      <div class="identity-card owned animate-in delay-2">
+        <span class="identity-status" style="color:var(--green-energy)">✓ 已获得</span>
+        <div class="identity-badge">🔍</div>
+        <div class="identity-name">合力观察员</div>
+        <div class="identity-desc">完成3次指数投票，获得官方认证身份</div>
+      </div>
+      <div class="identity-card owned animate-in delay-3">
+        <span class="identity-status" style="color:var(--green-energy)">✓ 已获得</span>
+        <div class="identity-badge">🦞</div>
+        <div class="identity-name">龙虾饲养员</div>
+        <div class="identity-desc">龙虾养成达到第3进化阶段</div>
+      </div>
+      <div class="identity-card owned animate-in delay-4">
+        <span class="identity-status" style="color:var(--green-energy)">✓ 已获得</span>
+        <div class="identity-badge">📊</div>
+        <div class="identity-name">共识贡献者</div>
+        <div class="identity-desc">参与5家公司诊断季投票，贡献有效观点</div>
+      </div>
+      <div class="identity-card locked animate-in delay-5">
+        <span class="identity-status" style="color:var(--text-light)">🔒</span>
+        <div class="identity-badge" style="background:#e8ecf2;color:#8a8aa0">🎤</div>
+        <div class="identity-name">意见领袖</div>
+        <div class="identity-desc">评论获50+赞同，成为生态KOL</div>
+      </div>
+      <div class="identity-card locked animate-in delay-6">
+        <span class="identity-status" style="color:var(--text-light)">🔒</span>
+        <div class="identity-badge" style="background:#e8ecf2;color:#8a8aa0">🏆</div>
+        <div class="identity-name">赛季冠军</div>
+        <div class="identity-desc">注意力排行榜赛季TOP1</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 共识辩论擂台 ===== -->
+  <div class="section" id="debateSection">
+    <div class="section-head">
+      <div class="section-title">⚔️ 共识辩论擂台</div>
+      <div class="section-more">本周 3 场进行中</div>
+    </div>
+
+    <!-- 辩论卡 1 -->
+    <div class="debate-card animate-in">
+      <div class="debate-header">
+        <div class="debate-company-logo">比</div>
+        <div class="debate-company-info">
+          <div class="debate-company-name">比亚迪股份</div>
+          <div class="debate-company-code">01211.HK · 港股通科技</div>
+        </div>
+        <span style="background:rgba(16,185,129,0.2);color:#34d399;font-size:10px;font-weight:700;padding:2px 8px;border-radius:var(--r-pill)">进行中</span>
+      </div>
+      <div class="debate-topic">
+        Q3诊断主题：<span class="highlight">比亚迪海外市场扩张能否在2026年贡献50%以上营收？</span>
+      </div>
+      <div class="debate-vote-bar">
+        <div class="vote-label vote-bull" style="width:62%">看多 62%</div>
+        <div class="vote-label vote-bear" style="width:38%">38% 看空</div>
+      </div>
+      <div class="debate-vote-btns">
+        <button class="vote-btn bull" id="voteBull1" onclick="castVote('bull', 1)">🐂 看多</button>
+        <button class="vote-btn bear" id="voteBear1" onclick="castVote('bear', 1)">🐻 看空</button>
+      </div>
+      <div class="debate-comments">
+        <div class="comment-item comment-pinned">
+          <div class="comment-avatar" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">陈</div>
+          <div class="comment-body">
+            <div class="comment-top">
+              <span class="comment-name">陈分析师</span>
+              <span class="comment-badge verified">✓ 认证分析师</span>
+              <span class="comment-badge early">早期关注</span>
+              <span class="comment-time">2小时前</span>
+            </div>
+            <div class="comment-text">比亚迪在东南亚的渗透率超出预期，泰国工厂Q3产能利用率已达92%。但欧洲市场面临反补贴税压力，50%目标可能过于激进。建议关注巴西和墨西哥新兴市场。</div>
+            <div class="comment-actions">
+              <span class="comment-action">👍 128</span>
+              <span class="comment-action">💬 32</span>
+              <span class="comment-action" style="color:var(--gold-dark);font-weight:700">📌 已置顶</span>
+            </div>
+            <div class="comment-ir-reply">
+              <div class="ir-tag">🏢 比亚迪IR官方回复</div>
+              感谢分析。公司2026年海外营收目标为45-55%，东南亚和南美是核心增长引擎。欧洲反补贴税影响已在定价中消化。
+            </div>
+          </div>
+        </div>
+        <div class="comment-item">
+          <div class="comment-avatar" style="background:linear-gradient(135deg,#10b981,#059669)">王</div>
+          <div class="comment-body">
+            <div class="comment-top">
+              <span class="comment-name">王明</span>
+              <span class="comment-badge early">早期关注</span>
+              <span class="comment-time">1小时前</span>
+            </div>
+            <div class="comment-text">泰国工厂我去参观过，确实产能利用率很高。但比亚迪的壁垒在于垂直整合，不是单纯靠海外销量。</div>
+            <div class="comment-actions">
+              <span class="comment-action">👍 45</span>
+              <span class="comment-action">💬 8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 辩论卡 2 -->
+    <div class="debate-card animate-in delay-2">
+      <div class="debate-header">
+        <div class="debate-company-logo">中</div>
+        <div class="debate-company-info">
+          <div class="debate-company-name">中芯国际</div>
+          <div class="debate-company-code">00981.HK · 港股通科技</div>
+        </div>
+        <span style="background:rgba(16,185,129,0.2);color:#34d399;font-size:10px;font-weight:700;padding:2px 8px;border-radius:var(--r-pill)">进行中</span>
+      </div>
+      <div class="debate-topic">
+        Q3诊断主题：<span class="highlight">中芯国际7nm工艺量产时间表是否影响合力指数权重调整？</span>
+      </div>
+      <div class="debate-vote-bar">
+        <div class="vote-label vote-bull" style="width:48%">看多 48%</div>
+        <div class="vote-label vote-bear" style="width:52%">52% 看空</div>
+      </div>
+      <div class="debate-vote-btns">
+        <button class="vote-btn bull" onclick="castVote('bull', 2)">🐂 看多</button>
+        <button class="vote-btn bear" onclick="castVote('bear', 2)">🐻 看空</button>
+      </div>
+      <div class="debate-comments">
+        <div class="comment-item">
+          <div class="comment-avatar" style="background:linear-gradient(135deg,#f97316,#ea580c)">李</div>
+          <div class="comment-body">
+            <div class="comment-top">
+              <span class="comment-name">李工</span>
+              <span class="comment-badge verified">✓ 产业专家</span>
+              <span class="comment-time">3小时前</span>
+            </div>
+            <div class="comment-text">从设备进口数据看，7nm量产还需要至少18个月。但合力指数的创新因子已经price in了这个预期，短期权重不太可能调整。</div>
+            <div class="comment-actions">
+              <span class="comment-action">👍 76</span>
+              <span class="comment-action">💬 15</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 辩论卡 3 -->
+    <div class="debate-card animate-in delay-3">
+      <div class="debate-header">
+        <div class="debate-company-logo">宁</div>
+        <div class="debate-company-info">
+          <div class="debate-company-name">宁德时代</div>
+          <div class="debate-company-code">03750.HK · 港股通科技</div>
+        </div>
+        <span style="background:rgba(201,168,76,0.2);color:var(--gold-light);font-size:10px;font-weight:700;padding:2px 8px;border-radius:var(--r-pill)">即将开放</span>
+      </div>
+      <div class="debate-topic">
+        Q3诊断主题：<span class="highlight">宁德时代凝聚态电池商业化进展对ESG因子的传导效应</span>
+      </div>
+      <div style="padding:16px;text-align:center;color:var(--text-light);font-size:12px">
+        ⏳ 投票将于 2 天后开放<br>
+        <a href="#" style="color:var(--gold-dark);font-weight:700;font-size:13px">📌 我要预约参与 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 注意力排行榜 ===== -->
+  <div class="section" id="rankSection">
+    <div class="section-head">
+      <div class="section-title">🏆 注意力排行榜</div>
+      <div class="section-more">赛季剩余 23 天</div>
+    </div>
+    <div class="rank-tabs">
+      <div class="rank-tab active" onclick="switchRankTab(this,'daily')">今日</div>
+      <div class="rank-tab" onclick="switchRankTab(this,'weekly')">本周</div>
+      <div class="rank-tab" onclick="switchRankTab(this,'season')">赛季</div>
+    </div>
+    <div class="rank-list" id="rankList">
+      <!-- JS动态渲染 -->
+    </div>
+  </div>
+
+  <!-- ===== 综艺互动竞猜 ===== -->
+  <div class="section" id="quizSection">
+    <div class="section-head">
+      <div class="section-title">🎬 综艺互动竞猜</div>
+      <div class="section-more">猜中积分翻倍</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#0d1d3a,#142849);border-radius:var(--r-lg);padding:20px 16px;color:#fff;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <span style="font-size:24px;">📺</span>
+        <div>
+          <div style="font-size:14px;font-weight:700;">《智造者》S2 E05</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);">探访：华为松山湖实验室</div>
+        </div>
+        <span style="margin-left:auto;background:rgba(236,72,153,0.2);color:#f472b6;font-size:10px;font-weight:700;padding:2px 8px;border-radius:var(--r-pill);">直播中</span>
+      </div>
+      <div style="font-size:13px;margin-bottom:14px;color:rgba(255,255,255,0.8);">
+        本期挑战：华为工程师能否在3小时内完成5G基站的毫米级精度调试？
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button onclick="submitGuess('yes')" style="flex:1;padding:12px;border-radius:var(--r-sm);background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#34d399;font-size:13px;font-weight:700;">✅ 能完成<br><span style="font-size:10px;font-weight:400;opacity:0.7">押 100🪙 · 赔 1.8x</span></button>
+        <button onclick="submitGuess('no')" style="flex:1;padding:12px;border-radius:var(--r-sm);background:rgba(230,57,70,0.15);border:1px solid rgba(230,57,70,0.4);color:#f87171;font-size:13px;font-weight:700;">❌ 不能完成<br><span style="font-size:10px;font-weight:400;opacity:0.7">押 100🪙 · 赔 2.2x</span></button>
+      </div>
+      <div style="margin-top:12px;font-size:11px;color:rgba(255,255,255,0.4);text-align:center;">
+        已有 1,247 人参与 · 看多 68%
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <div class="footer">
+    <div class="footer-brand">合力生态 · 注意力引力场</div>
+    <div>让贡献注意力本身成为一种娱乐</div>
+    <div style="margin-top:8px;">
+      <a href="https://xinyisui2023-byte.github.io/Heli-index/">← 返回合力指数主站</a>
+    </div>
+    <div style="margin-top:4px;font-size:10px;opacity:0.5;">© 2026 合力生态 · 新质生产力注意力资产平台</div>
+  </div>
+</div>
+
+<!-- ============ 弹窗 ============ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-icon" id="modalIcon">🎉</div>
+      <div class="modal-title" id="modalTitle">恭喜中奖！</div>
+      <div class="modal-sub" id="modalSub">你获得了以下奖励</div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-reward" id="modalReward">
+        <div class="reward-icon" id="rewardIcon">🪙</div>
+        <div class="reward-name" id="rewardName">+50 积分</div>
+        <div class="reward-rarity" id="rewardRarity" style="color:var(--gold-dark)">普通奖励</div>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal()">收下奖励</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast容器 -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ============ Tab Bar ============ -->
+<div class="tabbar">
+  <div class="tab-item active" onclick="scrollToSection('petSection')">
+    <span class="tab-icon">🦞</span>养成
+  </div>
+  <div class="tab-item" onclick="scrollToSection('spinSection')">
+    <span class="tab-icon">🎰</span>福利
+    <span class="tab-badge" id="spinBadge">1</span>
+  </div>
+  <div class="tab-item" onclick="scrollToSection('identitySection')">
+    <span class="tab-icon">🏅</span>身份
+  </div>
+  <div class="tab-item" onclick="scrollToSection('debateSection')">
+    <span class="tab-icon">⚔️</span>擂台
+  </div>
+  <div class="tab-item" onclick="scrollToSection('rankSection')">
+    <span class="tab-icon">🏆</span>排行
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
